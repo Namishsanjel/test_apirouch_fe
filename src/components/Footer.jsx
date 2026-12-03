@@ -52,22 +52,25 @@ export default function Footer() {
   const closingLine = global?.footerText || subline;
   const copyrightLine = global?.siteName ? `© ${YEAR} ${global.siteName}` : copyright;
 
-  const telHref = (value) => `tel:${String(value).replace(/[^+\d]/g, "")}`;
-  // Prefer the global entry; when a field is empty, fall back to the shared
-  // contact constants so the footer never silently drops the agency's details.
-  const phoneValues = global?.contactPhone
-    ? [global.contactPhone]
-    : CONTACT_DETAILS.phones;
-  const phoneHrefs = phoneValues.map(telHref);
-  const emailValue = global?.contactEmail || CONTACT_DETAILS.email;
-  const addressValue = global?.address || CONTACT_DETAILS.location;
-  const contacts = degraded
-    ? []
-    : [
-        emailValue ? { label: "Email", value: emailValue, href: `mailto:${emailValue}` } : null,
-        phoneValues.length ? { label: "Phone", value: phoneValues, hrefs: phoneHrefs } : null,
-        addressValue ? { label: "Address", value: addressValue, href: null } : null,
-      ].filter(Boolean);
+ const telHref = (value) => `tel:${String(value).replace(/[^+\d]/g, "")}`;
+// Prefer the global entry; when a field is empty, fall back to the shared
+// contact constants so the footer never silently drops the agency's details.
+const globalPhones = [global?.contactPhone, global?.contactPhone2]
+  .map((p) => (p ? String(p).trim() : ""))
+  .filter(Boolean);
+const phoneValues = globalPhones.length
+  ? globalPhones
+  : CONTACT_DETAILS.phones;
+const phoneHrefs = phoneValues.map(telHref);
+const emailValue = global?.contactEmail || CONTACT_DETAILS.email;
+const addressValue = global?.address || CONTACT_DETAILS.location;
+const contacts = degraded
+  ? []
+  : [
+      emailValue ? { label: "Email", value: emailValue, href: `mailto:${emailValue}` } : null,
+      phoneValues.length ? { label: "Phone", value: phoneValues, hrefs: phoneHrefs } : null,
+      addressValue ? { label: "Address", value: addressValue, href: null } : null,
+    ].filter(Boolean);
 
   // The Social column keeps its place in the grid; only its links come from
   // Strapi. Without them the original "coming soon" placeholders stay.
