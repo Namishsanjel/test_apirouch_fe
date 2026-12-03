@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CONTACT, CONTACT_DETAILS } from "../data/content.js";
 import { STRAPI_URL } from "../lib/strapi.js";
+import { useGlobalState } from "../lib/strapiData.jsx";
 import { Eyebrow, ContactInfoValue } from "./ui.jsx";
 import { Reveal } from "../anim.jsx";
 import { useLocationSearch } from "../lib/location.jsx";
@@ -37,12 +38,20 @@ const EMPTY = {
 
 export default function Contact() {
   const { badge, title, image, imageAlt, info, form } = CONTACT;
+const { data: global } = useGlobalState();
 
   // This section lists only the first mobile and the landline; the full list in
   // CONTACT.info is still used by the footer, plan-your-trip page and JSON-LD,
   // so the trimmed pair is derived here without changing the shared data.
-  const phones = [CONTACT_DETAILS.mobiles[0], CONTACT_DETAILS.landline];
-  const phoneHrefs = [CONTACT_DETAILS.mobileHrefs[0], CONTACT_DETAILS.landlineHref];
+  const globalPhones = [global?.contactPhone, global?.contactPhone2]
+  .map((p) => (p ? String(p).trim() : ""))
+  .filter(Boolean);
+const phones = globalPhones.length
+  ? globalPhones
+  : [CONTACT_DETAILS.mobiles[0], CONTACT_DETAILS.landline];
+const phoneHrefs = globalPhones.length
+  ? globalPhones.map((p) => `tel:${String(p).replace(/[^+\d]/g, "")}`)
+  : [CONTACT_DETAILS.mobileHrefs[0], CONTACT_DETAILS.landlineHref];
   const contactInfo = info.map((i) =>
     i.label === "Phone" ? { ...i, value: phones, hrefs: phoneHrefs } : i,
   );
