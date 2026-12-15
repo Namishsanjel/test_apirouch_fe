@@ -119,7 +119,9 @@ const contacts = degraded
               <FooterBrandSkeleton />
             ) : (
               <>
-                <BrandMark logo={logo} siteName={siteName} height={LOGO_SIZES.footer} className={brandMarkClass} />
+                <span className="inline-flex items-center justify-center rounded-2xl bg-cream px-4 py-3">
+                  <BrandMark logo={logo} siteName={siteName} height={LOGO_SIZES.footer} className={brandMarkClass} />
+                </span>
                 {!degraded ? <p className="t-body mt-4 text-sage [will-change:transform]">{closingLine}</p> : null}
 
                 {/* contact details, only once Strapi's global entry carries them */}
@@ -196,12 +198,14 @@ const contacts = degraded
           {loading ? (
             <FooterLogomarkSkeleton />
           ) : (
-            <Logo
-              src={logo.src}
-              alt=""
-              height={LOGO_SIZES.footerMarkDesktop}
-              className={`mx-auto block ${LOGO_CLASSES.footerMark}`}
-            />
+            <span className="mx-auto flex w-fit items-center justify-center rounded-[28px] bg-cream px-6 py-5">
+              <Logo
+                src={logo.src}
+                alt=""
+                height={LOGO_SIZES.footerMarkDesktop}
+                className={`block ${LOGO_CLASSES.footerMark}`}
+              />
+            </span>
           )}
           <div className="h-0 min-[639.98px]:h-[133.75px]" />
         </div>
