@@ -2,7 +2,7 @@ import { FOOTER, CONTACT_DETAILS } from "../data/content.js";
 import { useGlobalState, imageOf, STRAPI_STATUS } from "../lib/strapiData.jsx";
 import { FooterBrandSkeleton, FooterLogomarkSkeleton } from "./skeletons.jsx";
 import Logo from "./Logo.jsx";
-import { resolveFooterLogo, SITE_NAME, LOGO_SIZES, LOGO_CLASSES } from "../lib/brand.js";
+import { resolveLogo, SITE_NAME, LOGO_SIZES, LOGO_CLASSES } from "../lib/brand.js";
 
 /** "linkedin" / "LinkedIn" -> "LinkedIn", for a social column label. */
 function platformLabel(platform) {
@@ -44,9 +44,8 @@ export default function Footer() {
   const degraded = globalStatus === STRAPI_STATUS.ERROR || globalStatus === STRAPI_STATUS.EMPTY;
 
   const siteName = global?.siteName || SITE_NAME;
-  // Falls back to the bundled light mark, which stays visible on the dark
-  // footer photo, when the CMS entry has no logo.
-  const logo = resolveFooterLogo(imageOf(global?.logo, siteName), siteName);
+  // Falls back to the bundled /logo.png when the CMS entry has no logo.
+  const logo = resolveLogo(imageOf(global?.logo, siteName), siteName);
 
   // footerText is the closing line of the footer, so it takes the subline's
   // place; the hardcoded one stays until Strapi has something to say.

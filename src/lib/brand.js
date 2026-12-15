@@ -74,14 +74,3 @@ export function resolveLogo(media, fallbackAlt = SITE_NAME) {
   if (media && typeof media === "object" && media.src) return media;
   return { src: LOGO_MARK_PATH, alt: fallbackAlt, width: LOGO_WIDTH, height: LOGO_HEIGHT };
 }
-
-/**
- * Footer counterpart to `resolveLogo`. The footer sits on a dark photo, so the
- * dark bundled mark disappears; when the CMS has no logo, fall back to the light
- * variant instead. A CMS logo is trusted as-is, since editors pick one that
- * suits their artwork.
- */
-export function resolveFooterLogo(media, fallbackAlt = SITE_NAME) {
-  if (media && typeof media === "object" && media.src) return media;
-  return { src: LOGO_MARK_WHITE_PATH, alt: fallbackAlt, width: 440, height: 220 };
-}
