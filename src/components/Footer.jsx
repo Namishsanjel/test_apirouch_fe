@@ -118,7 +118,7 @@ const contacts = degraded
               <FooterBrandSkeleton />
             ) : (
               <>
-                <span className="inline-flex items-center justify-center rounded-2xl bg-cream px-4 py-3">
+                <span className="inline-flex items-center justify-center drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]">
                   <BrandMark logo={logo} siteName={siteName} height={LOGO_SIZES.footer} className={brandMarkClass} />
                 </span>
                 {!degraded ? <p className="t-body mt-4 text-sage [will-change:transform]">{closingLine}</p> : null}
@@ -197,7 +197,7 @@ const contacts = degraded
           {loading ? (
             <FooterLogomarkSkeleton />
           ) : (
-            <span className="mx-auto flex w-fit items-center justify-center rounded-[28px] bg-cream px-6 py-5">
+            <span className="mx-auto flex w-fit items-center justify-center drop-shadow-[0_6px_18px_rgba(0,0,0,0.35)]">
               <Logo
                 src={logo.src}
                 alt=""
