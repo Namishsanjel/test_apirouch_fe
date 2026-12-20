@@ -118,8 +118,8 @@ const contacts = degraded
               <FooterBrandSkeleton />
             ) : (
               <>
-                <span className="inline-flex items-center justify-center drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]">
-                  <BrandMark logo={logo} siteName={siteName} height={LOGO_SIZES.footer} className={brandMarkClass} />
+                <span className="relative inline-flex items-center justify-center before:pointer-events-none before:absolute before:inset-0 before:z-0 before:-m-10 before:rounded-full before:[background:radial-gradient(closest-side,rgba(0,0,0,0.6),rgba(0,0,0,0.3)_55%,transparent_100%)] [filter:drop-shadow(0_8px_18px_rgba(0,0,0,0.95))_drop-shadow(0_4px_8px_rgba(0,0,0,0.9))]">
+                  <BrandMark logo={logo} siteName={siteName} height={LOGO_SIZES.footer} className={`relative z-10 ${brandMarkClass}`} />
                 </span>
                 {!degraded ? <p className="t-body mt-4 text-sage [will-change:transform]">{closingLine}</p> : null}
 
@@ -197,12 +197,12 @@ const contacts = degraded
           {loading ? (
             <FooterLogomarkSkeleton />
           ) : (
-            <span className="mx-auto flex w-fit items-center justify-center drop-shadow-[0_6px_18px_rgba(0,0,0,0.35)]">
+            <span className="relative mx-auto flex w-fit items-center justify-center before:pointer-events-none before:absolute before:inset-0 before:z-0 before:-m-16 before:rounded-full before:[background:radial-gradient(closest-side,rgba(0,0,0,0.6),rgba(0,0,0,0.3)_55%,transparent_100%)] [filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.95))_drop-shadow(0_6px_12px_rgba(0,0,0,0.9))]">
               <Logo
                 src={logo.src}
                 alt=""
                 height={LOGO_SIZES.footerMarkDesktop}
-                className={`block ${LOGO_CLASSES.footerMark}`}
+                className={`relative z-10 block ${LOGO_CLASSES.footerMark}`}
               />
             </span>
           )}
