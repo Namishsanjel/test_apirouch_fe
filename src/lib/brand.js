@@ -41,18 +41,18 @@ export const LOGO_HEIGHT = 453;
  */
 export const LOGO_CLASSES = {
   navbar: "h-[64px] max-[1023.98px]:h-[46px]",
-  footer: "h-[72px] max-[639.98px]:h-[56px]",
-  footerMark: "h-[100px] min-[639.98px]:h-[150px]",
+  footer: "h-[140px] max-[639.98px]:h-[105px]",
+  footerMark: "h-[140px] min-[639.98px]:h-[200px]",
 };
 /** Numeric heights (px) matching LOGO_CLASSES, fed to <Logo height> so the
  *  intra-location intrinsic box is reserved correctly. */
 export const LOGO_SIZES = {
   navbarDesktop: 64,
   navbarMobile: 46,
-  footer: 72,
-  footerMobile: 56,
-  footerMarkDesktop: 150,
-  footerMarkMobile: 100,
+  footer: 140,
+  footerMobile: 105,
+  footerMarkDesktop: 200,
+  footerMarkMobile: 140,
 };
 /** Displayed width for a given height, from the artwork's aspect ratio. */
 export function logoWidth(height) {

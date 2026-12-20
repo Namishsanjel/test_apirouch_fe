@@ -1,8 +1,8 @@
 import { FOOTER, CONTACT_DETAILS } from "../data/content.js";
-import { useGlobalState, imageOf, STRAPI_STATUS } from "../lib/strapiData.jsx";
+import { useGlobalState, STRAPI_STATUS } from "../lib/strapiData.jsx";
 import { FooterBrandSkeleton, FooterLogomarkSkeleton } from "./skeletons.jsx";
 import Logo from "./Logo.jsx";
-import { resolveLogo, SITE_NAME, LOGO_SIZES, LOGO_CLASSES } from "../lib/brand.js";
+import { SITE_NAME, LOGO_SIZES, LOGO_CLASSES, LOGO_PATH } from "../lib/brand.js";
 
 /** "linkedin" / "LinkedIn" -> "LinkedIn", for a social column label. */
 function platformLabel(platform) {
@@ -44,8 +44,8 @@ export default function Footer() {
   const degraded = globalStatus === STRAPI_STATUS.ERROR || globalStatus === STRAPI_STATUS.EMPTY;
 
   const siteName = global?.siteName || SITE_NAME;
-  // Falls back to the bundled /logo.png when the CMS entry has no logo.
-  const logo = resolveLogo(imageOf(global?.logo, siteName), siteName);
+  // The footer uses the bundled API logo for both of its marks.
+  const logo = { src: LOGO_PATH, alt: siteName };
 
   // footerText is the closing line of the footer, so it takes the subline's
   // place; the hardcoded one stays until Strapi has something to say.
@@ -118,8 +118,8 @@ const contacts = degraded
               <FooterBrandSkeleton />
             ) : (
               <>
-                <span className="relative inline-flex items-center justify-center before:pointer-events-none before:absolute before:inset-0 before:z-0 before:-m-10 before:rounded-full before:[background:radial-gradient(closest-side,rgba(0,0,0,0.6),rgba(0,0,0,0.3)_55%,transparent_100%)] [filter:drop-shadow(0_8px_18px_rgba(0,0,0,0.95))_drop-shadow(0_4px_8px_rgba(0,0,0,0.9))]">
-                  <BrandMark logo={logo} siteName={siteName} height={LOGO_SIZES.footer} className={`relative z-10 ${brandMarkClass}`} />
+                <span className="relative inline-flex items-center justify-center">
+                  <BrandMark logo={logo} siteName={siteName} height={LOGO_SIZES.footer} className={`relative ${brandMarkClass} [filter:drop-shadow(0_0_8px_rgba(0,0,0,0.55))_drop-shadow(0_0_20px_rgba(0,0,0,0.35))]`} />
                 </span>
                 {!degraded ? <p className="t-body mt-4 text-sage [will-change:transform]">{closingLine}</p> : null}
 
@@ -197,12 +197,13 @@ const contacts = degraded
           {loading ? (
             <FooterLogomarkSkeleton />
           ) : (
-            <span className="relative mx-auto flex w-fit items-center justify-center before:pointer-events-none before:absolute before:inset-0 before:z-0 before:-m-16 before:rounded-full before:[background:radial-gradient(closest-side,rgba(0,0,0,0.6),rgba(0,0,0,0.3)_55%,transparent_100%)] [filter:drop-shadow(0_10px_24px_rgba(0,0,0,0.95))_drop-shadow(0_6px_12px_rgba(0,0,0,0.9))]">
+            <span className="relative mx-auto flex w-fit items-center justify-center">
               <Logo
                 src={logo.src}
                 alt=""
                 height={LOGO_SIZES.footerMarkDesktop}
-                className={`relative z-10 block ${LOGO_CLASSES.footerMark}`}
+                className={`block ${LOGO_CLASSES.footerMark} [filter:drop-shadow(0_0_8px_rgba(0,0,0,0.55))_drop-shadow(0_0_20px_rgba(0,0,0,0.35))]`}
+                style={{ width: "clamp(220px, 28vw, 380px)", height: "auto" }}
               />
             </span>
           )}

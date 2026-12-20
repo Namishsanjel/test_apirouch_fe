@@ -31,7 +31,7 @@ export const IMG = {
   testimonial: "/img/Lb7a9F2Y442x6WewlTOqDC6JVF0-784858.png",
   avatar1: "/img/Tb2IyWFVhCYJMmLVbyfHF949LoQ-cd2d3e.png",
   avatar2: "/img/rminNLvD1Ra33ajEBBIbdkyDw-cd2d3e.png",
-  footer: "/img/homepage/footer.jpeg",
+  footer: "/img/homepage/footer.jpg",
 };
 
 /**
